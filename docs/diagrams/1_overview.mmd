@@ -1,0 +1,35 @@
+flowchart LR
+  subgraph SRC["Nguồn dữ liệu (data/raw)"]
+    T["Tài liệu tour<br/>.docx / .pdf"]
+    P["FAQ chính sách hủy/đổi<br/>+ văn bản sửa đổi"]
+  end
+  subgraph ING["Ingest – chạy offline khi dữ liệu đổi"]
+    L["loaders.py<br/>trích text, PDF scan,<br/>sửa lỗi mã hóa"]
+    B["build_kb.py<br/>khử trùng lặp, parse,<br/>chọn phiên bản, kiểm tra"]
+  end
+  KB[("data/kb.json<br/>tour × ngày × giá<br/>chính sách hiệu lực<br/>văn bản gốc")]
+  ISS["docs/data_issues.md<br/>/api/issues"]
+  subgraph RT["Runtime – mỗi câu hỏi"]
+    A["assistant.py<br/>guard → hiểu câu hỏi →<br/>bằng chứng → quyết định"]
+    R["retrieval.py<br/>BM25 không dấu"]
+    G["guard.py<br/>injection, ngoài phạm vi,<br/>grounding số"]
+    LLM["llm.py<br/>Claude Haiku 5.5<br/>(chỉ diễn đạt lại)"]
+  end
+  subgraph UI["Giao diện"]
+    CLI["CLI"]
+    WEB["Web test console<br/>+ JSON API"]
+    ZALO["Website / Zalo OA<br/>(tích hợp sau)"]
+  end
+  EV["Bộ đánh giá<br/>dev 47 câu · held-out 25 câu"]
+  T --> L
+  P --> L
+  L --> B --> KB
+  B --> ISS
+  KB --> A
+  A <--> R
+  A <--> G
+  A -. "chỉ khi status = answered" .-> LLM
+  CLI --> A
+  WEB --> A
+  ZALO -.-> WEB
+  EV --> A

@@ -1,0 +1,21 @@
+sequenceDiagram
+  autonumber
+  actor K as Khách (web/Zalo)
+  participant API as server.py /api/ask
+  participant A as Assistant
+  participant KB as kb.json (bộ nhớ)
+  participant C as Claude API
+  K->>API: "Hủy tour nội địa trước 10 ngày mất bao nhiêu?"
+  API->>A: ask(question, use_llm)
+  A->>A: guard: không injection, không ngoài phạm vi
+  A->>A: ý định = cancel · phạm vi = nội địa · days = 10
+  A->>KB: bậc phí Mục 2.2 hiệu lực ngày as_of
+  KB-->>A: 8–14 ngày → 25% (Sửa đổi 01/2025 Điều 1)<br/>+ dự thảo 03/2026 không áp dụng
+  A->>A: status = answered · câu template + nguồn
+  alt LLM bật
+    A->>C: system rules + bằng chứng + bản nháp
+    C-->>A: {status: answered, answer: "..."}
+    A->>A: grounding: 10, 25%, 2.1... đều có trong bằng chứng ✓
+  end
+  A-->>API: Response(status, answer, sources, flags, mode, latency, usage)
+  API-->>K: JSON / hiển thị

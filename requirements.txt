@@ -1,0 +1,4 @@
+anthropic>=2.18      # only needed for LLM phrasing mode
+pydantic>=2
+pypdf>=7
+python-docx>=1.1

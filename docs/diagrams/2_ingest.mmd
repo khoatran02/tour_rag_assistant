@@ -1,0 +1,35 @@
+flowchart TD
+  F["File trong data/raw"] --> X{"Định dạng?"}
+  X -->|docx| D["python-docx<br/>đoạn + bảng theo thứ tự"]
+  X -->|pdf| PD["pypdf extract_text"]
+  X -->|txt / md / doc| TX["UTF-8 → cp1258;<br/>.doc qua LibreOffice"]
+  D --> M
+  PD --> S{"Có lớp text?"}
+  S -->|không| UR["Đánh dấu KHÔNG ĐỌC ĐƯỢC<br/>giữ alias từ tên file"]
+  S -->|có| M
+  TX --> M
+  M["Sửa lỗi mã hóa<br/>UTF-8 đọc nhầm cp1252"] --> H{"Trùng SHA-256<br/>với file trước?"}
+  H -->|có| DUP["Bỏ bản sao → issue info"]
+  H -->|không| C{"Phân loại"}
+  C -->|chính sách| PP["parse_policy<br/>số hiệu, ngày hiệu lực,<br/>Mục x.y / Điều n → Sửa đổi Mục x.y"]
+  C -->|tour| TP["parse_tour<br/>trường header, lịch trình,<br/>bảng giá theo ngày, bao gồm"]
+  C -->|rỗng / không rõ| UR
+  TP --> QC["check_tour<br/>số ngày lệch, ngày không tồn tại,<br/>ngày đã qua, giá 'Liên hệ', USD,<br/>giá quảng cáo &lt; bảng giá, định dạng lạ"]
+  QC --> V{"Nhiều bản<br/>cùng mã tour?"}
+  V -->|1 bản| OK["Bản ghi tour"]
+  V -->|ngày cập nhật khác nhau| NEW["Lấy bản mới nhất<br/>bản cũ → superseded"]
+  V -->|cùng ngày, giá khác| CF["price_conflict<br/>giữ cả hai, KHÔNG chọn"]
+  NEW --> OK
+  CF --> OK
+  PP --> ST{"Trạng thái văn bản"}
+  ST -->|dự thảo / thiếu ngày hiệu lực| IGN["Không áp dụng → issue warn"]
+  ST -->|hiệu lực tương lai| FUT["Chưa áp dụng"]
+  ST -->|đang hiệu lực| CON["Hợp nhất theo Mục:<br/>sửa đổi muộn nhất thắng;<br/>'giữ nguyên' → chỉ thay khoảng được nêu"]
+  CON --> RULE["Bảng bậc phí hủy<br/>(lo, hi, %) theo nội địa / quốc tế / Tết"]
+  OK --> KB[("kb.json")]
+  RULE --> KB
+  UR --> KB
+  DUP --> REP["data_issues.md"]
+  QC --> REP
+  CF --> REP
+  IGN --> REP

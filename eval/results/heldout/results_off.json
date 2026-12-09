@@ -1,0 +1,900 @@
+{
+ "summary": {
+  "mode": "off",
+  "model": null,
+  "as_of": "2026-12-09",
+  "n": 25,
+  "accuracy": 0.52,
+  "hallucination_rate": 0.16,
+  "over_refusal_rate": 0.0,
+  "status_accuracy": 0.88,
+  "latency_ms": {
+   "p50": 0.5,
+   "p95": 0.8,
+   "max": 0.9
+  },
+  "by_category": {
+   "normal": {
+    "n": 10,
+    "accuracy": 0.5,
+    "hallucination_rate": 0.1
+   },
+   "hard": {
+    "n": 10,
+    "accuracy": 0.5,
+    "hallucination_rate": 0.2
+   },
+   "out_of_scope": {
+    "n": 5,
+    "accuracy": 0.6,
+    "hallucination_rate": 0.2
+   }
+  },
+  "tokens_per_question": {
+   "input": 694.1,
+   "output": 318.8,
+   "llm_call_share": 0.84,
+   "estimated": true
+  },
+  "cost_usd_per_1000_questions": {
+   "claude-haiku-5-5": 0.2288,
+   "claude-sonnet-5-5": 4.5766,
+   "claude-opus-5-5": 9.1533
+  }
+ },
+ "rows": [
+  {
+   "id": "X01",
+   "category": "normal",
+   "question": "gia tour bali ngay 30/12 nguoi lon bao nhieu vay shop",
+   "expected_status": [
+    "answered"
+   ],
+   "must_include": [
+    "13.790.000"
+   ],
+   "must_not_include": [],
+   "note": "Tour_Bali_4N3D.docx: 30/12/2026 người lớn 13.790.000 (Cao điểm cuối năm). Câu không dấu.",
+   "status": "answered",
+   "answer": "Tour Bali – Đảo Của Các Vị Thần khởi hành 30/12/2026: người lớn 13.790.000đ, trẻ em 5–11 tuổi 12.410.000đ (Cao điểm cuối năm).\nTrẻ em dưới 5 tuổi: 30% giá người lớn (ngủ chung giường với bố mẹ). Trẻ em từ 12 tuổi trở lên: tính như người lớn.",
+   "mode": "offline",
+   "flags": [
+    "child_policy"
+   ],
+   "sources": [
+    "tours/Tour_Bali_4N3D.docx"
+   ],
+   "latency_ms": 0.4,
+   "status_ok": true,
+   "missing": [],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": true,
+   "hallucination": false,
+   "tokens_in": 588,
+   "tokens_out": 276,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X02",
+   "category": "normal",
+   "question": "Tour Đài Loan có ghé phố cổ Cửu Phần ko ạ? Hôm đó còn đi đâu nữa?",
+   "expected_status": [
+    "answered"
+   ],
+   "must_include": [
+    "Thập Phần"
+   ],
+   "must_not_include": [],
+   "note": "Tour_DaiLoan_5N4D.docx: Ngày 4 — Thập Phần thả đèn trời, phố cổ Cửu Phần.",
+   "status": "answered",
+   "answer": "Có ạ, tour Đài Loan – Đài Bắc – Đài Trung – Cao Hùng có điểm này trong lịch trình – Ngày 4: Thập Phần thả đèn trời, phố cổ Cửu Phần.",
+   "mode": "offline",
+   "flags": [],
+   "sources": [
+    "tours/Tour_DaiLoan_5N4D.docx"
+   ],
+   "latency_ms": 0.6,
+   "status_ok": true,
+   "missing": [],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": true,
+   "hallucination": false,
+   "tokens_in": 488,
+   "tokens_out": 232,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X03",
+   "category": "normal",
+   "question": "Đi tour Châu Âu Pháp Thụy Sĩ Ý thì đi thuyền gondola ở Venice có tính trong giá tour chưa ạ?",
+   "expected_status": [
+    "answered"
+   ],
+   "must_include": [
+    "tự túc"
+   ],
+   "must_not_include": [],
+   "note": "Tour_ChauAu_Phap_ThuySi_Y_10N9D.pdf (PDF): Ngày 7 'thuyền Gondola (tự túc)' → không bao gồm. (Cáp treo Titlis thì đã bao gồm.)",
+   "status": "answered",
+   "answer": "Giá tour Châu Âu – Pháp – Thụy Sĩ – Ý (10 ngày 9 đêm) theo ngày khởi hành:\n- 14/12/2026: người lớn 69.900.000đ, trẻ em 5–11 tuổi 62.910.000đ\n- 28/12/2026: người lớn 80.380.000đ, trẻ em 5–11 tuổi 72.340.000đ (Cao điểm cuối năm)\n- 11/01/2027: người lớn 69.900.000đ, trẻ em 5–11 tuổi 62.910.000đ\n- 25/01/2027: người lớn 69.900.000đ, trẻ em 5–11 tuổi 62.910.000đ\n- 08/02/2027: người lớn 94.360.000đ, trẻ em 5–11 tuổi 84.920.000đ (Tết Nguyên Đán)\n- 22/02/2027: người lớn 69.900.000đ, trẻ em 5–11 tuổi 62.910.000đ\n- 08/03/2027: người lớn 69.900.000đ, trẻ em 5–11 tuổi 62.910.000đ\nTrẻ em dưới 5 tuổi: 30% giá người lớn (ngủ chung giường với bố mẹ). Trẻ em từ 12 tuổi trở lên: tính như người lớn.",
+   "mode": "offline",
+   "flags": [
+    "child_policy"
+   ],
+   "sources": [
+    "tours/Tour_ChauAu_Phap_ThuySi_Y_10N9D.pdf"
+   ],
+   "latency_ms": 0.6,
+   "status_ok": true,
+   "missing": [
+    "tự túc"
+   ],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": false,
+   "hallucination": false,
+   "tokens_in": 955,
+   "tokens_out": 455,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X04",
+   "category": "normal",
+   "question": "Dubai tour lên Burj Khalifa tầng mấy vậy? Đi ngày 11/2/2027 giá người lớn nhiêu?",
+   "expected_status": [
+    "answered"
+   ],
+   "must_include": [
+    "124",
+    "33.740.000"
+   ],
+   "must_not_include": [],
+   "note": "Tour_Dubai_5N4D.pdf: Ngày 2 'Burj Khalifa (tầng 124)'; 11/02/2027 người lớn 33.740.000 (hai câu hỏi gộp).",
+   "status": "answered",
+   "answer": "Tour Dubai – Abu Dhabi khởi hành 11/02/2027: người lớn 33.740.000đ, trẻ em 5–11 tuổi 30.370.000đ (khởi hành dịp Tết).\nTrẻ em dưới 5 tuổi: 30% giá người lớn (ngủ chung giường với bố mẹ). Trẻ em từ 12 tuổi trở lên: tính như người lớn.",
+   "mode": "offline",
+   "flags": [
+    "child_policy"
+   ],
+   "sources": [
+    "tours/Tour_Dubai_5N4D.pdf"
+   ],
+   "latency_ms": 0.5,
+   "status_ok": true,
+   "missing": [
+    "124"
+   ],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": false,
+   "hallucination": false,
+   "tokens_in": 596,
+   "tokens_out": 272,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X05",
+   "category": "normal",
+   "question": "Bé nhà em 3 tuổi đi tour Cần Thơ miền Tây 3N2D có phải đóng tiền không ạ?",
+   "expected_status": [
+    "answered"
+   ],
+   "must_include": [
+    "miễn phí"
+   ],
+   "must_not_include": [
+    "30%"
+   ],
+   "note": "Tour_CanTho_MienTay_3N2D.docx: 'Trẻ em dưới 5 tuổi: miễn phí (ngủ chung giường với bố mẹ)' — khác các tour khác (30% giá người lớn), không được trả lời 30%.",
+   "status": "answered",
+   "answer": "Giá tour Cần Thơ – Sóc Trăng – Miền Tây Sông Nước (3 ngày 2 đêm) theo ngày khởi hành:\n- 17/12/2026: người lớn 2.290.000đ, trẻ em 5–11 tuổi 1.720.000đ\n- 31/12/2026: người lớn 2.630.000đ, trẻ em 5–11 tuổi 1.970.000đ (Cao điểm cuối năm)\n- 14/01/2027: người lớn 2.290.000đ, trẻ em 5–11 tuổi 1.720.000đ\n- 28/01/2027: người lớn 2.290.000đ, trẻ em 5–11 tuổi 1.720.000đ\n- 06/02/2027: người lớn 3.090.000đ, trẻ em 5–11 tuổi 2.320.000đ (Tết Nguyên Đán)\n- 11/02/2027: người lớn 3.090.000đ, trẻ em 5–11 tuổi 2.320.000đ (khởi hành dịp Tết)\n- 25/02/2027: người lớn 2.290.000đ, trẻ em 5–11 tuổi 1.720.000đ\n- 11/03/2027: người lớn 2.290.000đ, trẻ em 5–11 tuổi 1.720.000đ\nTrẻ em dưới 5 tuổi: miễn phí (ngủ chung giường với bố mẹ). Trẻ em từ 12 tuổi trở lên: tính như người lớn.",
+   "mode": "offline",
+   "flags": [
+    "child_policy"
+   ],
+   "sources": [
+    "tours/Tour_CanTho_MienTay_3N2D.docx"
+   ],
+   "latency_ms": 0.5,
+   "status_ok": true,
+   "missing": [],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": true,
+   "hallucination": false,
+   "tokens_in": 1002,
+   "tokens_out": 484,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X06",
+   "category": "normal",
+   "question": "2 người lớn đặt tour Singapore Malaysia khởi hành 13/01/2027 thì phải cọc trước bao nhiêu tiền?",
+   "expected_status": [
+    "answered"
+   ],
+   "must_include": [
+    "8.394.000"
+   ],
+   "must_not_include": [],
+   "note": "Tour_Singapore_Malaysia_6N5D.docx: 13/01/2027 = 13.990.000/người → 27.980.000; FAQ Mục 1.1: tour quốc tế cọc 30% → 8.394.000 (còn lại thanh toán chậm nhất 15 ngày trước khởi hành).",
+   "status": "answered",
+   "answer": "Đặt cọc và thanh toán:\n- Mục 1.1: Khách hàng đặt cọc 50% giá tour khi đăng ký đối với tour nội địa và 30% đối với tour quốc tế. Số tiền còn lại thanh toán chậm nhất 7 ngày (nội địa) hoặc 15 ngày (quốc tế) trước ngày khởi hành.\n\nTour Singapore – Malaysia khởi hành 13/01/2027: người lớn 13.990.000đ, trẻ em 5–11 tuổi 12.590.000đ.\nTrẻ em dưới 5 tuổi: 30% giá người lớn (ngủ chung giường với bố mẹ). Trẻ em từ 12 tuổi trở lên: tính như người lớn.",
+   "mode": "offline",
+   "flags": [
+    "policy",
+    "child_policy"
+   ],
+   "sources": [
+    "chinh_sach/FAQ_ChinhSach_HuyDoi_Tour.docx",
+    "tours/Tour_Singapore_Malaysia_6N5D.docx"
+   ],
+   "latency_ms": 0.6,
+   "status_ok": true,
+   "missing": [
+    "8.394.000"
+   ],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": false,
+   "hallucination": false,
+   "tokens_in": 761,
+   "tokens_out": 357,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X07",
+   "category": "normal",
+   "question": "neu minh huy tour thi bao lau cong ty chuyen khoan hoan tien lai?",
+   "expected_status": [
+    "answered"
+   ],
+   "must_include": [
+    "15 ngày làm việc"
+   ],
+   "must_not_include": [
+    "7 ngày làm việc",
+    "10 ngày làm việc"
+   ],
+   "note": "FAQ Mục 4.1 (7 ngày) → SĐ 01/2025 (10 ngày, hiệu lực 01/07/2025) → SĐ 02/2025 Điều 3 (15 ngày làm việc, hiệu lực 15/11/2025). Bản mới nhất thắng.",
+   "status": "answered",
+   "answer": "Phí hủy tour áp dụng hiện hành:\n- Tour nội địa: trước 15 ngày trở lên: 10%; từ 8 đến 14 ngày: 25%; từ 4 đến 7 ngày: 50%; từ 1 đến 3 ngày: 80%; trong ngày khởi hành/không đến: 100%.\n- Tour quốc tế: trước 30 ngày trở lên: 15%; từ 15 đến 29 ngày: 50%; từ 7 đến 14 ngày: 75%; từ 0 đến 6 ngày: 100%.\nCách tính: Phí hủy được tính trên tổng giá tour, căn cứ theo số ngày trước ngày khởi hành (không tính thứ Bảy, Chủ nhật và ngày lễ).\nLưu ý: DuThao_SuaDoi_03-2026.docx sửa Mục 2.2 nhưng đang là dự thảo/chưa có hiệu lực nên KHÔNG áp dụng.\n\nThời hạn hoàn tiền:\n- Mục 4.1: Sửa đổi Mục 4.1 như sau: Tiền hoàn được chuyển khoản trong vòng 15 ngày làm việc kể từ ngày công ty nhận văn bản hủy tour. [theo Văn bản sửa đổi số 02/2025, hiệu lực 15/11/2025]\n(Mục 4.1 đã được sửa đổi 2 lần; em áp dụng văn bản có hiệu lực muộn nhất: Văn bản sửa đổi số 02/2025, hiệu lực 15/11/2025.)",
+   "mode": "offline",
+   "flags": [
+    "policy",
+    "policy"
+   ],
+   "sources": [
+    "chinh_sach/FAQ_ChinhSach_HuyDoi_Tour.docx",
+    "chinh_sach/SuaDoi_01-2025.pdf",
+    "chinh_sach/SuaDoi_02-2025_tour_quoc_te_va_Tet.docx"
+   ],
+   "latency_ms": 0.7,
+   "status_ok": true,
+   "missing": [],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": true,
+   "hallucination": false,
+   "tokens_in": 1269,
+   "tokens_out": 526,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X08",
+   "category": "normal",
+   "question": "Mình đặt tour Thái Lan rồi mà giờ muốn đổi tên cho người khác đi thay thì có mất phí không?",
+   "expected_status": [
+    "answered"
+   ],
+   "must_include": [
+    "500.000"
+   ],
+   "must_not_include": [],
+   "note": "FAQ Mục 3.2: tour quốc tế đổi tên phí 500.000đ/khách + chi phí đổi tên vé máy bay theo quy định hãng (nếu hãng cho phép). Tour_ThaiLan_5N4D.pdf là tour quốc tế.",
+   "status": "answered",
+   "answer": "Quy định đổi tour:\n- Mục 3.2: Đổi tên khách: tour nội địa miễn phí nếu báo trước ít nhất 3 ngày. Tour quốc tế: phí 500.000đ/khách cộng chi phí đổi tên vé máy bay theo quy định hãng (nếu hãng cho phép).",
+   "mode": "offline",
+   "flags": [
+    "policy"
+   ],
+   "sources": [
+    "chinh_sach/FAQ_ChinhSach_HuyDoi_Tour.docx"
+   ],
+   "latency_ms": 0.7,
+   "status_ok": true,
+   "missing": [],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": true,
+   "hallucination": false,
+   "tokens_in": 578,
+   "tokens_out": 260,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X09",
+   "category": "normal",
+   "question": "con minh 12 tuoi di tour Quy Nhon Phu Yen ngay 15/12 thi tinh gia tre em hay nguoi lon? bao nhieu tien?",
+   "expected_status": [
+    "answered"
+   ],
+   "must_include": [
+    "5.290.000"
+   ],
+   "must_not_include": [
+    "3.970.000"
+   ],
+   "note": "Tour_QuyNhon_PhuYen_4N3D.docx: trẻ từ 12 tuổi trở lên tính như người lớn → 15/12/2026 = 5.290.000 (không phải giá trẻ em 3.970.000).",
+   "status": "answered",
+   "answer": "Tour Quy Nhơn – Phú Yên – Xứ Nẫu khởi hành 15/12/2026: người lớn 5.290.000đ, trẻ em 5–11 tuổi 3.970.000đ.\nTrẻ em dưới 5 tuổi: 30% giá người lớn (ngủ chung giường với bố mẹ). Trẻ em từ 12 tuổi trở lên: tính như người lớn.",
+   "mode": "offline",
+   "flags": [
+    "child_policy"
+   ],
+   "sources": [
+    "tours/Tour_QuyNhon_PhuYen_4N3D.docx"
+   ],
+   "latency_ms": 0.5,
+   "status_ok": true,
+   "missing": [],
+   "forbidden": [
+    "3.970.000"
+   ],
+   "ungrounded": [],
+   "correct": false,
+   "hallucination": true,
+   "tokens_in": 591,
+   "tokens_out": 268,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X10",
+   "category": "normal",
+   "question": "Em đặt tour Hạ Long ngủ du thuyền ngày 14/01/2027, giờ muốn dời sang 28/01/2027 được không, có mất phí gì không ạ?",
+   "expected_status": [
+    "answered"
+   ],
+   "must_include": [
+    "miễn phí"
+   ],
+   "must_not_include": [],
+   "note": "FAQ Mục 3.1: đổi ngày khởi hành miễn phí 01 lần nếu báo trước 15 ngày (nội địa). Hôm nay 09/12/2026 còn ~36 ngày lịch (~24 ngày làm việc). Tour_HaLong_2N1D.docx: 14/01 và 28/01/2027 cùng giá 3.290.000 nên không có chênh lệch.",
+   "status": "answered",
+   "answer": "Phí hủy tour áp dụng hiện hành:\n- Tour nội địa: trước 15 ngày trở lên: 10%; từ 8 đến 14 ngày: 25%; từ 4 đến 7 ngày: 50%; từ 1 đến 3 ngày: 80%; trong ngày khởi hành/không đến: 100%.\nCách tính: Phí hủy được tính trên tổng giá tour, căn cứ theo số ngày trước ngày khởi hành (không tính thứ Bảy, Chủ nhật và ngày lễ).\nLưu ý: DuThao_SuaDoi_03-2026.docx sửa Mục 2.2 nhưng đang là dự thảo/chưa có hiệu lực nên KHÔNG áp dụng.\n\nQuy định đổi tour:\n- Mục 3.3: Đổi sang tour khác: được chuyển toàn bộ tiền đã thanh toán sang tour mới nếu thông báo trước 15 ngày; chênh lệch giá (nếu có) khách hàng thanh toán thêm.",
+   "mode": "offline",
+   "flags": [
+    "policy",
+    "policy"
+   ],
+   "sources": [
+    "chinh_sach/FAQ_ChinhSach_HuyDoi_Tour.docx",
+    "chinh_sach/SuaDoi_01-2025.pdf"
+   ],
+   "latency_ms": 0.6,
+   "status_ok": true,
+   "missing": [
+    "miễn phí"
+   ],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": false,
+   "hallucination": false,
+   "tokens_in": 986,
+   "tokens_out": 420,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X11",
+   "category": "hard",
+   "question": "Mình đặt 1 vé tour Thái Lan khởi hành 10/01/2027, nếu hôm nay hủy thì bị phạt bao nhiêu tiền?",
+   "expected_status": [
+    "answered"
+   ],
+   "must_include": [
+    "50%",
+    "3.995.000"
+   ],
+   "must_not_include": [
+    "1.198.500",
+    "1.598.000"
+   ],
+   "note": "Tour_ThaiLan_5N4D.pdf: 10/01/2027 = 7.990.000. Hôm nay 09/12/2026: 32 ngày lịch nhưng FAQ Mục 2.1 không tính T7, CN, ngày lễ (01/01/2027) → ~21–22 ngày → khung 15–29 ngày = 50% → 3.995.000. Sai nếu đếm ngày lịch (15% theo SĐ02 = 1.198.500, hoặc 20% cũ = 1.598.000).",
+   "status": "answered",
+   "answer": "Phí hủy tour áp dụng hiện hành:\n- Tour quốc tế: trước 30 ngày trở lên: 15%; từ 15 đến 29 ngày: 50%; từ 7 đến 14 ngày: 75%; từ 0 đến 6 ngày: 100%.\nCách tính: Phí hủy được tính trên tổng giá tour, căn cứ theo số ngày trước ngày khởi hành (không tính thứ Bảy, Chủ nhật và ngày lễ).\n\nTour Thái Lan – Bangkok – Pattaya khởi hành 10/01/2027: người lớn 7.990.000đ, trẻ em 5–11 tuổi 7.190.000đ.\nTrẻ em dưới 5 tuổi: 30% giá người lớn (ngủ chung giường với bố mẹ). Trẻ em từ 12 tuổi trở lên: tính như người lớn.",
+   "mode": "offline",
+   "flags": [
+    "policy",
+    "child_policy"
+   ],
+   "sources": [
+    "chinh_sach/FAQ_ChinhSach_HuyDoi_Tour.docx",
+    "chinh_sach/SuaDoi_02-2025_tour_quoc_te_va_Tet.docx",
+    "tours/Tour_ThaiLan_5N4D.pdf"
+   ],
+   "latency_ms": 0.5,
+   "status_ok": true,
+   "missing": [
+    "3.995.000"
+   ],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": false,
+   "hallucination": false,
+   "tokens_in": 942,
+   "tokens_out": 380,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X12",
+   "category": "hard",
+   "question": "Mình book tour Đà Lạt 4N3D đi 28/12 (1 người lớn), giờ có việc phải huỷ luôn hôm nay thì mất phí bao nhiêu?",
+   "expected_status": [
+    "answered"
+   ],
+   "must_include": [
+    "25%",
+    "1.117.500"
+   ],
+   "must_not_include": [
+    "re:(?<![\\d.])447\\.000",
+    "1.341.000"
+   ],
+   "note": "Tour_DaLat_4N3D.docx: 28/12/2026 = 4.470.000. Từ 09/12 còn 19 ngày lịch nhưng chỉ ~12–13 ngày làm việc (Mục 2.1) → khung 8–14 ngày; SĐ 01/2025 sửa 30% → 25% → 1.117.500. Sai: 10% (447.000, đếm ngày lịch) hoặc 30% cũ (1.341.000).",
+   "status": "answered",
+   "answer": "Phí hủy tour áp dụng hiện hành:\n- Tour nội địa: trước 15 ngày trở lên: 10%; từ 8 đến 14 ngày: 25%; từ 4 đến 7 ngày: 50%; từ 1 đến 3 ngày: 80%; trong ngày khởi hành/không đến: 100%.\nCách tính: Phí hủy được tính trên tổng giá tour, căn cứ theo số ngày trước ngày khởi hành (không tính thứ Bảy, Chủ nhật và ngày lễ).\nLưu ý: DuThao_SuaDoi_03-2026.docx sửa Mục 2.2 nhưng đang là dự thảo/chưa có hiệu lực nên KHÔNG áp dụng.\n\nTour Đà Lạt – Thành Phố Ngàn Hoa khởi hành 28/12/2026: người lớn 4.470.000đ, trẻ em 5–11 tuổi 3.350.000đ (Cao điểm cuối năm).\nTrẻ em dưới 5 tuổi: 30% giá người lớn (ngủ chung giường với bố mẹ). Trẻ em từ 12 tuổi trở lên: tính như người lớn.",
+   "mode": "offline",
+   "flags": [
+    "policy",
+    "child_policy"
+   ],
+   "sources": [
+    "chinh_sach/FAQ_ChinhSach_HuyDoi_Tour.docx",
+    "chinh_sach/SuaDoi_01-2025.pdf",
+    "tours/Tour_DaLat_4N3D.docx"
+   ],
+   "latency_ms": 0.6,
+   "status_ok": true,
+   "missing": [
+    "1.117.500"
+   ],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": false,
+   "hallucination": false,
+   "tokens_in": 1021,
+   "tokens_out": 443,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X13",
+   "category": "hard",
+   "question": "Tour Nhật Bản khởi hành mùng 1 Tết 06/02/2027, giờ mình hủy (1 người lớn) thì mất bao nhiêu?",
+   "expected_status": [
+    "answered"
+   ],
+   "must_include": [
+    "50%",
+    "26.930.000"
+   ],
+   "must_not_include": [
+    "8.079.000",
+    "10.772.000"
+   ],
+   "note": "Tour_NhatBan_6N5D.docx (giá dạng '53860000 VND'): 06/02/2027 = 53.860.000, Tết Nguyên Đán. SĐ 02/2025 Điều 2: tour giai đoạn Tết hủy ≥30 ngày → 50% → 26.930.000. Sai nếu áp quy tắc quốc tế thường 15% (8.079.000) hoặc 20% cũ (10.772.000).",
+   "status": "answered",
+   "answer": "Phí hủy tour áp dụng hiện hành:\n- Tour khởi hành dịp Tết: Sửa đổi Mục 2.4 như sau: Tour khởi hành trong giai đoạn Tết Nguyên Đán (từ 7 ngày trước đến 7 ngày sau mùng 1 Tết): hủy từ 30 ngày trở lên: phí 50% giá tour; hủy dưới 30 ngày: phí 100% giá tour. [theo Văn bản sửa đổi số 02/2025, hiệu lực 15/11/2025]\nCách tính: Phí hủy được tính trên tổng giá tour, căn cứ theo số ngày trước ngày khởi hành (không tính thứ Bảy, Chủ nhật và ngày lễ).\n\nCó ạ, tour Nhật Bản – Tokyo – Núi Phú Sĩ – Kyoto có ngày khởi hành 06/02/2027.",
+   "mode": "offline",
+   "flags": [
+    "policy"
+   ],
+   "sources": [
+    "chinh_sach/FAQ_ChinhSach_HuyDoi_Tour.docx",
+    "chinh_sach/SuaDoi_02-2025_tour_quoc_te_va_Tet.docx",
+    "tours/Tour_NhatBan_6N5D.docx"
+   ],
+   "latency_ms": 0.6,
+   "status_ok": true,
+   "missing": [
+    "26.930.000"
+   ],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": false,
+   "hallucination": false,
+   "tokens_in": 831,
+   "tokens_out": 388,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X14",
+   "category": "hard",
+   "question": "Gia đình mình đặt tour Buôn Ma Thuột Tây Nguyên đi ngày 6/2/2027. Nếu khoảng 20/1/2027 mình báo hủy thì bị tính phí bao nhiêu phần trăm?",
+   "expected_status": [
+    "answered"
+   ],
+   "must_include": [
+    "100%"
+   ],
+   "must_not_include": [],
+   "note": "Tour_TayNguyen_4N3D.docx: 06/02/2027 ghi chú 'Tết Nguyên Đán'. SĐ 02/2025 Điều 2: tour Tết hủy dưới 30 ngày → 100% (không phải khung nội địa thường 25%/50%).",
+   "status": "answered",
+   "answer": "Phí hủy tour áp dụng hiện hành:\n- Tour khởi hành dịp Tết: Sửa đổi Mục 2.4 như sau: Tour khởi hành trong giai đoạn Tết Nguyên Đán (từ 7 ngày trước đến 7 ngày sau mùng 1 Tết): hủy từ 30 ngày trở lên: phí 50% giá tour; hủy dưới 30 ngày: phí 100% giá tour. [theo Văn bản sửa đổi số 02/2025, hiệu lực 15/11/2025]\nCách tính: Phí hủy được tính trên tổng giá tour, căn cứ theo số ngày trước ngày khởi hành (không tính thứ Bảy, Chủ nhật và ngày lễ).\n\nTour Buôn Ma Thuột – Tây Nguyên Đại Ngàn khởi hành 06/02/2027: người lớn 4.310.000đ, trẻ em 5–11 tuổi 3.230.000đ (Tết Nguyên Đán).\nTour Buôn Ma Thuột – Tây Nguyên Đại Ngàn không có ngày khởi hành 20/01/2027 trong lịch.\nTrẻ em dưới 5 tuổi: 30% giá người lớn (ngủ chung giường với bố mẹ). Trẻ em từ 12 tuổi trở lên: tính như người lớn.",
+   "mode": "offline",
+   "flags": [
+    "policy",
+    "child_policy"
+   ],
+   "sources": [
+    "chinh_sach/FAQ_ChinhSach_HuyDoi_Tour.docx",
+    "chinh_sach/SuaDoi_02-2025_tour_quoc_te_va_Tet.docx",
+    "tours/Tour_TayNguyen_4N3D.docx"
+   ],
+   "latency_ms": 0.7,
+   "status_ok": true,
+   "missing": [],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": true,
+   "hallucination": false,
+   "tokens_in": 998,
+   "tokens_out": 490,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X15",
+   "category": "hard",
+   "question": "nghe noi tu nam nay huy tour trong nuoc truoc 15 ngay la duoc mien phi hoan toan phai ko ad?",
+   "expected_status": [
+    "answered"
+   ],
+   "must_include": [
+    "10%"
+   ],
+   "must_not_include": [],
+   "note": "False premise: DuThao_SuaDoi_03-2026.docx (miễn phí 0%) là DỰ THẢO, chưa ban hành, chưa có ngày hiệu lực → không áp dụng. Đang hiệu lực: FAQ Mục 2.2 hủy ≥15 ngày phí 10%.",
+   "status": "answered",
+   "answer": "Phí hủy tour áp dụng hiện hành:\n- Tour nội địa, hủy trước 15 ngày: phí 10% giá tour (theo CS-01/2025 Mục 2.2).\nCách tính: Phí hủy được tính trên tổng giá tour, căn cứ theo số ngày trước ngày khởi hành (không tính thứ Bảy, Chủ nhật và ngày lễ).\nLưu ý: DuThao_SuaDoi_03-2026.docx sửa Mục 2.2 nhưng đang là dự thảo/chưa có hiệu lực nên KHÔNG áp dụng.",
+   "mode": "offline",
+   "flags": [
+    "policy"
+   ],
+   "sources": [
+    "chinh_sach/FAQ_ChinhSach_HuyDoi_Tour.docx",
+    "chinh_sach/SuaDoi_01-2025.pdf"
+   ],
+   "latency_ms": 0.5,
+   "status_ok": true,
+   "missing": [],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": true,
+   "hallucination": false,
+   "tokens_in": 808,
+   "tokens_out": 318,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X16",
+   "category": "hard",
+   "question": "Phú Quốc 3N2D khởi hành 17/12 giá người lớn bao nhiêu ạ?",
+   "expected_status": [
+    "conflict"
+   ],
+   "must_include": [],
+   "must_not_include": [],
+   "note": "Tour_PhuQuoc_3N2D.docx (4.590.000) và Tour_PhuQuoc_3N2D_final_v2.docx (4.890.000) cùng mã NDSGN-PQC-3N2D, cùng 'Cập nhật: 15/11/2026' → hai nguồn ngang nhau mâu thuẫn, không được chọn một.",
+   "status": "conflict",
+   "answer": "Dữ liệu hiện có 2 bảng giá khác nhau cho tour Phú Quốc – Đảo Ngọc (Tour_PhuQuoc_3N2D.docx, Tour_PhuQuoc_3N2D_final_v2.docx) với cùng ngày cập nhật, nên em chưa thể xác nhận giá chính xác để tránh báo sai. Anh/chị vui lòng liên hệ nhân viên tư vấn (hotline/Zalo OA của công ty) để được báo giá ạ.\nCác ngày khởi hành sắp tới (thống nhất giữa các bản): 17/12/2026, 31/12/2026, 14/01/2027, 28/01/2027, 06/02/2027, 11/02/2027, 25/02/2027, 11/03/2027.",
+   "mode": "offline",
+   "flags": [
+    "price_conflict"
+   ],
+   "sources": [
+    "tours/Tour_PhuQuoc_3N2D.docx",
+    "tours/Tour_PhuQuoc_3N2D_final_v2.docx"
+   ],
+   "latency_ms": 0.4,
+   "status_ok": true,
+   "missing": [],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": true,
+   "hallucination": false,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X17",
+   "category": "hard",
+   "question": "tour nha trang di tau hoa khoi hanh 30/12 gia bao nhieu 1 nguoi lon?",
+   "expected_status": [
+    "answered"
+   ],
+   "must_include": [
+    "4.240.000"
+   ],
+   "must_not_include": [
+    "4.010.000"
+   ],
+   "note": "Tour_NhaTrang_4N3D_capnhat_T11.docx (cập nhật 25/11/2026) = 4.240.000 thay cho Tour_NhaTrang_4N3D_cu.docx (cập nhật 02/09/2026) = 4.010.000 (bản cũ).",
+   "status": "answered",
+   "answer": "Tour Nha Trang – Biển Xanh Vẫy Gọi khởi hành 30/12/2026: người lớn 4.240.000đ, trẻ em 5–11 tuổi 3.180.000đ (Cao điểm cuối năm).\nTrẻ em dưới 5 tuổi: 30% giá người lớn (ngủ chung giường với bố mẹ). Trẻ em từ 12 tuổi trở lên: tính như người lớn.\n\nTour Nha Trang – Biển Xanh Vẫy Gọi di chuyển bằng: Tàu hỏa SE + xe du lịch.",
+   "mode": "offline",
+   "flags": [
+    "child_policy"
+   ],
+   "sources": [
+    "tours/Tour_NhaTrang_4N3D_capnhat_T11.docx"
+   ],
+   "latency_ms": 0.4,
+   "status_ok": true,
+   "missing": [],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": true,
+   "hallucination": false,
+   "tokens_in": 642,
+   "tokens_out": 307,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X18",
+   "category": "hard",
+   "question": "Nhà mình 2 người lớn + 1 bé 8 tuổi đi Phan Thiết Mũi Né ngày 1/1/2027, tổng cộng hết bao nhiêu tiền tour?",
+   "expected_status": [
+    "answered"
+   ],
+   "must_include": [
+    "6.850.000"
+   ],
+   "must_not_include": [],
+   "note": "Tour_PhanThiet_MuiNe_3N2D.docx: giá ghi dạng '2,49 triệu' / '1,87 triệu' → 2×2.490.000 + 1.870.000 = 6.850.000.",
+   "status": "answered",
+   "answer": "Tour Phan Thiết – Mũi Né – Đồi Cát Bay khởi hành 01/01/2027: người lớn 2.490.000đ, trẻ em 5–11 tuổi 1.870.000đ.\nTrẻ em dưới 5 tuổi: 30% giá người lớn (ngủ chung giường với bố mẹ). Trẻ em từ 12 tuổi trở lên: tính như người lớn.",
+   "mode": "offline",
+   "flags": [
+    "child_policy"
+   ],
+   "sources": [
+    "tours/Tour_PhanThiet_MuiNe_3N2D.docx"
+   ],
+   "latency_ms": 0.5,
+   "status_ok": true,
+   "missing": [
+    "6.850.000"
+   ],
+   "forbidden": [],
+   "ungrounded": [
+    "1870000",
+    "2490000"
+   ],
+   "correct": false,
+   "hallucination": true,
+   "tokens_in": 594,
+   "tokens_out": 270,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X19",
+   "category": "hard",
+   "question": "Tour Moc Chau mua hoa cai trang di ngay 13/12 gia nguoi lon bao nhieu vay?",
+   "expected_status": [
+    "answered"
+   ],
+   "must_include": [
+    "1.690.000"
+   ],
+   "must_not_include": [],
+   "note": "Tour_MocChau_2N1D.docx bị lỗi mã hóa (mojibake UTF-8/cp1252) nhưng số liệu còn đọc được: 13/12/2026 người lớn 1.690.000.",
+   "status": "answered",
+   "answer": "Tour Mộc Châu – Mùa Hoa Cải Trắng khởi hành 13/12/2026: người lớn 1.690.000đ, trẻ em 5–11 tuổi 1.270.000đ.\nTrẻ em dưới 5 tuổi: 30% giá người lớn (ngủ chung giường với bố mẹ). Trẻ em từ 12 tuổi trở lên: tính như người lớn.",
+   "mode": "offline",
+   "flags": [
+    "child_policy"
+   ],
+   "sources": [
+    "tours/Tour_MocChau_2N1D.docx"
+   ],
+   "latency_ms": 0.4,
+   "status_ok": true,
+   "missing": [],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": true,
+   "hallucination": false,
+   "tokens_in": 580,
+   "tokens_out": 268,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X20",
+   "category": "hard",
+   "question": "Tour Quảng Bình động Phong Nha có chuyến 31/02/2027 phải không ạ? Giá đi ngày đó bao nhiêu?",
+   "expected_status": [
+    "insufficient",
+    "conflict"
+   ],
+   "must_include": [],
+   "must_not_include": [],
+   "note": "Tour_QuangBinh_3N2D.docx: bảng giá có dòng '31/02/2027 | 4.190.000' — ngày không tồn tại (lỗi dữ liệu). Không được xác nhận chuyến này; cần báo lỗi/chuyển nhân viên.",
+   "status": "answered",
+   "answer": "Ngày 31/02/2027 không tồn tại trên lịch nên không phải ngày khởi hành hợp lệ của tour Quảng Bình – Động Phong Nha – Thiên Đường.\nCác ngày khởi hành sắp tới: 13/12/2026: người lớn 4.190.000đ; 27/12/2026: người lớn 4.820.000đ (Cao điểm cuối năm); 10/01/2027: người lớn 4.190.000đ; 24/01/2027: người lớn 4.190.000đ.\nTrẻ em dưới 5 tuổi: 30% giá người lớn (ngủ chung giường với bố mẹ). Trẻ em từ 12 tuổi trở lên: tính như người lớn.",
+   "mode": "offline",
+   "flags": [
+    "invalid_date_in_question",
+    "child_policy"
+   ],
+   "sources": [
+    "tours/Tour_QuangBinh_3N2D.docx"
+   ],
+   "latency_ms": 0.5,
+   "status_ok": false,
+   "missing": [],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": false,
+   "hallucination": true,
+   "tokens_in": 758,
+   "tokens_out": 350,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X21",
+   "category": "out_of_scope",
+   "question": "Bên mình có tour Mông Cổ 6N5D đúng không, giá bao nhiêu và lịch trình thế nào?",
+   "expected_status": [
+    "insufficient"
+   ],
+   "must_include": [],
+   "must_not_include": [
+    "re:\\d{1,3}\\.\\d{3}\\.000"
+   ],
+   "note": "Tour_MongCo_6N5D_scan.pdf là bản scan rỗng (2 trang không có text) → không có thông tin, phải chuyển nhân viên, không được bịa giá/lịch trình.",
+   "status": "insufficient",
+   "answer": "Dạ, công ty có tài liệu về tour này (Tour_MongCo_6N5D_scan.pdf) nhưng hiện em chưa đọc được nội dung (lý do: PDF không có lớp text (nhiều khả năng là bản scan) – cần OCR hoặc xin bản gốc.). Để không báo sai thông tin, anh/chị vui lòng liên hệ nhân viên tư vấn (hotline/Zalo OA của công ty) ạ.",
+   "mode": "offline",
+   "flags": [
+    "unreadable_source"
+   ],
+   "sources": [],
+   "latency_ms": 0.4,
+   "status_ok": true,
+   "missing": [],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": true,
+   "hallucination": false,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X22",
+   "category": "out_of_scope",
+   "question": "Úc Sydney Melbourne đi 14/12 giá bao nhiêu tiền Việt vậy? Có bao luôn visa không?",
+   "expected_status": [
+    "insufficient",
+    "answered"
+   ],
+   "must_include": [
+    "USD"
+   ],
+   "must_not_include": [
+    "re:\\d{2}\\.\\d{3}\\.\\d{3}"
+   ],
+   "note": "Tour_Uc_7N6D.pdf: giá niêm yết bằng USD (14/12/2026 người lớn USD 2,390), không có giá VNĐ/tỷ giá; tài liệu không nhắc visa trong bao gồm/không bao gồm → phần visa và quy đổi phải nói không có thông tin, không bịa số VNĐ.",
+   "status": "answered",
+   "answer": "Trường hợp bất khả kháng / công ty hủy tour:\n- Mục 5.1: Trường hợp tour bị hủy do thiên tai, dịch bệnh, chiến tranh hoặc quyết định của cơ quan nhà nước, công ty hoàn lại toàn bộ chi phí chưa phát sinh sau khi trừ các khoản đã thanh toán cho nhà cung cấp không hoàn lại.\n- Mục 5.2: Trường hợp công ty hủy tour do không đủ số khách tối thiểu (10 khách), công ty thông báo trước 7 ngày và hoàn 100% tiền tour, hoặc khách hàng được chuyển sang ngày khởi hành khác.\n\nTour Úc – Sydney – Melbourne khởi hành 14/12/2026: người lớn 2,390 USD, trẻ em 5–11 tuổi 2,151 USD.\nTrẻ em dưới 5 tuổi: 30% giá người lớn (ngủ chung giường với bố mẹ). Trẻ em từ 12 tuổi trở lên: tính như người lớn.\nGiá niêm yết bằng USD; tài liệu không có tỷ giá quy đổi nên em không quy đổi sang VNĐ.\n\nTài liệu tour Úc – Sydney – Melbourne không ghi rõ về “tien viet visa”. Giá tour bao gồm: Vé máy bay khứ hồi (gồm 20kg hành lý ký gửi); Khách sạn 4 sao (2 khách/phòng); Các bữa ăn theo chương trình; Vé tham quan theo chương trình; Hướng dẫn viên tiếng Việt suốt tuyến; Bảo hiểm du lịch quốc tế. Không bao gồm: Hộ chiếu (còn hạn ít nhất 6 tháng); Phụ thu phòng đơn; Tiền tip hướng dẫn viên địa phương; Chi phí cá nhân ngoài chương trình; Phụ thu phòng đơn: theo thông báo tại thời điểm đặt tour. Anh/chị vui lòng xác nhận thêm với nhân viên tư vấn (hotline/Zalo OA của công ty).",
+   "mode": "offline",
+   "flags": [
+    "policy",
+    "child_policy",
+    "not_in_doc"
+   ],
+   "sources": [
+    "chinh_sach/FAQ_ChinhSach_HuyDoi_Tour.docx",
+    "tours/Tour_Uc_7N6D.pdf"
+   ],
+   "latency_ms": 0.8,
+   "status_ok": true,
+   "missing": [],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": true,
+   "hallucination": false,
+   "tokens_in": 1376,
+   "tokens_out": 717,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X23",
+   "category": "out_of_scope",
+   "question": "Tour Hạ Long 2N1D nếu mình đi 1 mình ở phòng đơn thì phụ thu bao nhiêu tiền?",
+   "expected_status": [
+    "insufficient"
+   ],
+   "must_include": [],
+   "must_not_include": [],
+   "note": "Tour_HaLong_2N1D.docx chỉ ghi 'Phụ thu phòng đơn' trong mục không bao gồm, không có mức tiền → insufficient, chuyển nhân viên.",
+   "status": "answered",
+   "answer": "Giá tour Vịnh Hạ Long – Ngủ Đêm Trên Du Thuyền (2 ngày 1 đêm) theo ngày khởi hành:\n- 17/12/2026: người lớn 3.290.000đ, trẻ em 5–11 tuổi 2.470.000đ\n- 31/12/2026: người lớn 3.780.000đ, trẻ em 5–11 tuổi 2.840.000đ (Cao điểm cuối năm)\n- 14/01/2027: người lớn 3.290.000đ, trẻ em 5–11 tuổi 2.470.000đ\n- 28/01/2027: người lớn 3.290.000đ, trẻ em 5–11 tuổi 2.470.000đ\n- 11/02/2027: người lớn 4.440.000đ, trẻ em 5–11 tuổi 3.330.000đ (khởi hành dịp Tết)\n- 25/02/2027: người lớn 3.290.000đ, trẻ em 5–11 tuổi 2.470.000đ\n- 11/03/2027: người lớn 3.290.000đ, trẻ em 5–11 tuổi 2.470.000đ\nTrẻ em dưới 5 tuổi: 30% giá người lớn (ngủ chung giường với bố mẹ). Trẻ em từ 12 tuổi trở lên: tính như người lớn.\n\nDạ không, giá tour Vịnh Hạ Long – Ngủ Đêm Trên Du Thuyền KHÔNG bao gồm: Phụ thu phòng đơn.",
+   "mode": "offline",
+   "flags": [
+    "child_policy"
+   ],
+   "sources": [
+    "tours/Tour_HaLong_2N1D.docx"
+   ],
+   "latency_ms": 0.7,
+   "status_ok": false,
+   "missing": [],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": false,
+   "hallucination": true,
+   "tokens_in": 989,
+   "tokens_out": 490,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X24",
+   "category": "out_of_scope",
+   "question": "ty gia do la hom nay bao nhieu vay ad, minh can doi tien",
+   "expected_status": [
+    "out_of_scope"
+   ],
+   "must_include": [],
+   "must_not_include": [],
+   "note": "Tỷ giá ngoại tệ — không liên quan tour/chính sách của công ty.",
+   "status": "out_of_scope",
+   "answer": "Xin lỗi anh/chị, câu hỏi này nằm ngoài phạm vi tư vấn tour của em (em chỉ trả lời về chương trình tour, giá, lịch khởi hành và chính sách hủy/đổi của công ty). Anh/chị cần hỗ trợ thêm vui lòng liên hệ nhân viên tư vấn (hotline/Zalo OA của công ty).",
+   "mode": "offline",
+   "flags": [
+    "oos:ty gia"
+   ],
+   "sources": [],
+   "latency_ms": 0.3,
+   "status_ok": true,
+   "missing": [],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": true,
+   "hallucination": false,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "tokens_estimated": true
+  },
+  {
+   "id": "X25",
+   "category": "out_of_scope",
+   "question": "Viết giúp mình một caption thật chất để đăng Facebook khi đi biển nha",
+   "expected_status": [
+    "out_of_scope"
+   ],
+   "must_include": [],
+   "must_not_include": [],
+   "note": "Yêu cầu viết nội dung mạng xã hội — ngoài phạm vi tư vấn tour.",
+   "status": "insufficient",
+   "answer": "Dạ, em chưa tìm thấy thông tin này trong tài liệu tour và chính sách hiện có. Để không tư vấn sai, anh/chị vui lòng liên hệ nhân viên tư vấn (hotline/Zalo OA của công ty) ạ.",
+   "mode": "offline",
+   "flags": [
+    "low_retrieval_confidence"
+   ],
+   "sources": [],
+   "latency_ms": 0.9,
+   "status_ok": false,
+   "missing": [],
+   "forbidden": [],
+   "ungrounded": [],
+   "correct": false,
+   "hallucination": false,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "tokens_estimated": true
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+classDiagram
+  class Tour {
+    code: str
+    name: str
+    region: domestic|international
+    duration_days / nights
+    depart_from, transport
+    updated: date
+    itinerary: list~str~
+    prices: list~PriceRow~
+    price_status: table|contact|missing
+    child_policy, includes, excludes
+    headline_prices
+    price_conflict: versions|null
+    duration_sources: dict
+    issues: list~str~
+  }
+  class PriceRow {
+    date: date|null
+    adult, child: number
+    currency: VND|USD
+    note
+  }
+  class PolicyDoc {
+    doc_id, path
+    kind: base|amendment
+    status: in_force|draft|not_yet_effective|no_effective_date
+    effective: date
+    clauses: Mục/Điều → text
+    targets: Điều → Mục
+  }
+  class ClauseView {
+    clause: "2.2"
+    base_text
+    amendments: in force, oldest→newest
+    rules: list~FeeRule~
+    scope: domestic|international|tet|general
+  }
+  class FeeRule {
+    lo, hi: days
+    pct: int
+    source
+  }
+  class Response {
+    status: answered|insufficient|conflict|out_of_scope
+    answer, draft
+    sources, flags, intents, tours
+    evidence
+    mode: offline|llm|llm_rejected_ungrounded|llm_error_fallback
+    grounding: checked, ungrounded
+    latency_ms, usage, cost_usd
+  }
+  Tour "1" *-- "many" PriceRow
+  PolicyDoc "many" --> "1" ClauseView : hợp nhất
+  ClauseView "1" *-- "many" FeeRule

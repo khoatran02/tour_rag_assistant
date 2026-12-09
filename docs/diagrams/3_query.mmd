@@ -1,0 +1,25 @@
+flowchart TD
+  Q["Câu hỏi của khách<br/>→ chuẩn hóa: bỏ dấu, chữ thường, sửa viết liền"] --> G{"Prompt injection / đòi giảm giá /<br/>ngoài phạm vi (thời tiết, tỷ giá, code...)?"}
+  G -->|có| OOS["out_of_scope<br/>từ chối lịch sự"]
+  G -->|không| U["Hiểu câu hỏi (regex + alias)<br/>ý định: giá, ngày, lịch trình, bao gồm, hủy, đổi, hoàn tiền...<br/>tour: tên, mã, tên file · ngày / số ngày trong câu"]
+  U --> E1["Chính sách<br/>bậc phí nội địa / quốc tế / Tết<br/>Mục hiệu lực + ghi chú dự thảo"]
+  U --> E2["Tour<br/>giá theo ngày, lịch sắp tới,<br/>lịch trình, bao gồm, số ngày"]
+  U --> E3["Danh sách / so sánh<br/>vùng, điểm đi, ngân sách,<br/>tháng, Tết"]
+  U --> E4["Câu tự do: BM25<br/>điểm ≥ 4, độ phủ từ ≥ 66%"]
+  E1 & E2 & E3 & E4 --> D{"Quyết định trạng thái<br/>BẰNG CODE"}
+  D -->|"dữ liệu tự mâu thuẫn"| CF["conflict<br/>nêu rõ, chuyển nhân viên"]
+  D -->|"thiếu dữ liệu / file không đọc được"| INS["insufficient<br/>chuyển nhân viên"]
+  D -->|đủ| ANS["answered<br/>bản nháp template + nguồn"]
+  ANS -->|"LLM bật"| C["Claude Haiku 5.5 viết lại<br/>structured output {status, answer}"]
+  ANS -->|"LLM tắt"| OUT
+  C --> GR{"Mọi con số có<br/>trong bằng chứng?"}
+  GR -->|"không"| FB["Dùng bản nháp template<br/>llm_rejected_ungrounded"]
+  C -->|"lỗi API / refusal"| FB2["Dùng bản nháp template<br/>llm_error_fallback"]
+  GR -->|"có"| DG["Nhận câu của Claude; nếu Claude trả insufficient<br/>thì hạ trạng thái (chỉ được hạ, không được nâng)"]
+  DG --> OUT
+  FB --> OUT
+  FB2 --> OUT
+  CF --> OUT
+  INS --> OUT
+  OOS --> OUT
+  OUT(["Trả lời + status + nguồn + cờ"])
